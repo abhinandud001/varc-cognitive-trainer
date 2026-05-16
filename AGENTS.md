@@ -1,18 +1,42 @@
-# Project Context: VARC Cognitive Trainer
+VARC Cognitive Training System: Agent Instruction Manual
+Project Overview
+An advanced, gamified cognitive training platform for CAT VARC preparation, isolating 25 micro-skills into individual mini-games.
 
-## Project Overview
-An application designed for cognitive training, specifically focusing on Verbal Ability and Reading Comprehension (VARC).
+Tech Stack
+Framework: React 19 (Vite + TypeScript)
 
-## Tech Stack
-- **Framework:** React 18+ (Vite)
-- **Language:** TypeScript (Strict Mode)
+Styling: Tailwind CSS (Utility-first)
 
-## Architecture & Code Standards
-- **Component Design:** Modular, reusable functional components using hooks. 
-- **Directory Structure:** Components in `src/components`, pages/views in `src/pages`, and hooks in `src/hooks`.
-- **TypeScript:** Avoid the use of `any`. Explicitly define types or interfaces for all props, state, and API responses.
+State Management: React Context API for global analytics (XP, errors) and useReducer for local game logic.
 
-## AI Agent Guidelines
-- Always write clean, self-documenting code with semantic HTML.
-- Prioritize accessibility (ARIA attributes where necessary).
-- Ensure all new components are properly typed and exported.
+Commands
+Build: npm run build
+
+Dev: npm run dev
+
+Test: npm test
+
+Lint: npm run lint
+
+Project Structure
+/src/components/engine: Standardized wrapper for game loops, timers, and scoring.
+
+/src/games: Individual mini-game components (e.g., TrapAssassin.tsx, ThesisHunter.tsx).
+
+/src/context: Global state for the "Cognitive Weakness Map" and user progression.
+
+/src/styles: Tailwind configurations.
+
+Architecture Principles
+One Game = One Cognitive Skill: Each component in /src/games must isolate exactly one skill.
+
+Standardized Reporting: Every game must return a GameResult object (accuracy, speed, errorTags) to the engine upon completion.
+
+Trap Taxonomy: Distractors in reasoning games must follow the "Taxonomy of Incorrect Option Patterns" (Extreme, Distortion, Out of Scope, Narrow, Broad).
+
+Coding Standards
+Use functional components and hooks.
+
+Prefer TypeScript interfaces for all data structures.
+
+Use Tailwind for all styling; avoid external CSS modules.
